@@ -1,4 +1,5 @@
 import type { Dispatch, FormEvent, SetStateAction } from "react";
+import type { useSmartHire } from "../hooks/UseSmartHire";
 
 export type Status =
   | "New"
@@ -114,3 +115,19 @@ export type HiringPageContext = {
   setReportRange: Dispatch<SetStateAction<string>>;
   setSettingsTab: Dispatch<SetStateAction<string>>;
 };
+
+export type CandidateDialogProps = {
+  candidate: Candidate | true;
+  jobs: Job[];
+  statuses: Status[];
+  onClose: () => void;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+};
+
+export type JobDialogProps = {
+  job: Job | true;
+  onClose: () => void;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+};
+
+export type PageContext = ReturnType<typeof useSmartHire>;
